@@ -2,6 +2,10 @@
 
 **Unofficial fan research. There is no playable remaster release.** We want to see whether Lands of Lore III can be visually modernized while retaining its original controls, collision, combat, scripts, inventory and atmosphere. We are looking for people who have built replacement renderers or used AI-assisted workflows to remaster older games. A raster solution is preferred; ray tracing, DLSS and a particular engine are not goals.
 
+> **Can you help?** How would you replace the scenery for a short playable route in an old Glide game without drawing over its original sprites or breaking its portals? We have the map exports and working draw hooks, but no reliable way to replace a connected stretch of the world yet. We would especially value a reference project, an example of a safe place to insert the new geometry, or advice on keeping the game's original draw order. [Open a GitHub issue](https://github.com/meynti/lol3-remaster-research/issues/new) with a concrete suggestion. No private contact details or game files are needed.
+
+[Visual evidence](#visual-evidence) · [Gameplay research](#reverse-engineering-the-original-gameplay) · [What we tried](#experiment-history-what-we-already-tried) · [Detailed questions](#what-we-would-like-help-with)
+
 ## Where we are
 
 We can extract the layout of all 18 maps, run the original game through a custom Glide-to-OpenGL wrapper, and inspect some of the original engine's drawing calls. We have also driven a separate Unreal view from the running game. None of those paths has yet produced a complete section that is both substantially better looking and accepted as playable. Three things are independent: understanding the original game, making a reliable graphics replacement, and creating art that actually fits the original.
@@ -12,6 +16,28 @@ We can extract the layout of all 18 maps, run the original game through a custom
 | Original game with an Unreal view | The original remains responsible for gameplay. Camera data, selected web states, creature state and some pickups reached Unreal; one early route followed the original during play. | Showing a creature or pickup correctly, including animation, draw order, occlusion and UI, still required separate presentation logic. Some captures also used the wrong visual baseline. A good frame rate did not fix that. |
 | Glide-to-OpenGL wrapper | Higher render resolution, filtering and replacement textures; instrumentation for world and sprite drawing while the original still runs. | Larger textures did not repair the lighting or add spatial detail. Broad brightness changes washed out the atmosphere. Stability across the full game has not been verified. |
 | Isolated renderer experiments | One wall could receive a replacement material while its original lighting pass remained. In a separate experiment, genuine bevelled stone geometry rendered around one courtyard opening while the original route remained traversable. | The wall's gain was subtle at original brightness, and it lost part of the painted design. The portal changed the silhouette and partly obscured a wooden post. Neither demonstrated a reusable workflow for a whole area. |
+
+## Visual evidence
+
+These are screenshots of separate experiments, **not** release screenshots or proof of a playable remaster. No desktop or terminal output is included.
+
+### 1. Forest, Unreal hybrid: visual prototype with incomplete presentation
+
+![Cropped in-game view of the Unreal hybrid forest prototype, with lit foliage, a spider and placeholder HUD elements](evidence-unreal-hybrid-forest.jpg)
+
+The forest has more depth and different foliage and shadows in this view. The original process still ran the gameplay. The Unreal view had incomplete presentation, including placeholder item icons and weapon graphics; a screenshot does not establish a correct inventory, animation sequence or playable route. This is a crop of the Unreal game view only, not a GOG comparison.
+
+### 2. Cave material test: original lighting, modest visual gain
+
+![Three columns: untouched GOG reference, lab baseline A, lab material replacement B](evidence-cave-material-comparison.jpg)
+
+**Left:** unmodified GOG reference. **Middle:** laboratory mode A. **Right:** laboratory mode B, with one wall's material changed and the lighting pass retained. The change is subtle at the original brightness; the original painted details were not fully preserved. The middle panel is a wrapper baseline, not the unmodified GOG game.
+
+### 3. Courtyard doorway: real depth, imperfect occlusion
+
+![Two oblique views: laboratory baseline A and prototype B with protruding stones around the doorway](evidence-courtyard-geometry-comparison.jpg)
+
+**Left:** original doorway as drawn in laboratory mode A. **Right:** added 3D stonework in mode B. The stone depth is visible, but the left edge intrudes on the wooden post and the frame silhouette no longer matches. Movement through this opening worked in a limited test; occlusion against nearby characters was not verified.
 
 ## Reverse engineering the original gameplay
 
@@ -63,4 +89,4 @@ If you have tried something comparable, an issue with **the game, the technique,
 
 ## Scope of this repository
 
-This repository is for original research notes and checked evidence. It does not contain or distribute the game, executables, original game files, extracted level or art data, marketplace assets, raw memory dumps, private logs, or internal project archives. No affiliation with the original developers or publishers is implied.
+This repository contains research notes and a small set of captioned test screenshots. It does not contain or distribute the game, executables, original game files, extracted level or art data, marketplace assets, raw memory dumps, private logs, or internal project archives. No affiliation with the original developers or publishers is implied.
